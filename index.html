@@ -1,26 +1,68 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>AI Study Planner</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Study Planner Agent</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+  <body>
+    <div id="app">
+      <div class="container">
+        <div class="header">
+          <span class="icon">📚</span>
+          <h1>AI Study Planner Agent</h1>
+          <p class="subtitle">Plan your study schedule intelligently</p>
+        </div>
 
-<h2>AI Study Planner Agent</h2>
+        <div class="input-card">
+          <div class="input-group">
+            <label for="subjects">Subjects (comma separated)</label>
+            <input
+              type="text"
+              id="subjects"
+              placeholder="e.g., Math, Science, History"
+              required
+            />
+          </div>
 
-<input type="text" id="subjects" placeholder="Enter subjects (comma separated)">
-<br><br>
+          <div class="input-group">
+            <label for="hours">Total Study Hours</label>
+            <input
+              type="number"
+              id="hours"
+              placeholder="e.g., 4"
+              min="1"
+              required
+            />
+          </div>
 
-<input type="number" id="hours" placeholder="Total study hours">
-<br><br>
+          <button id="generateBtn" class="btn btn-primary">
+            <span class="btn-text">Generate Plan</span>
+            <span class="loader" style="display: none;">⏳</span>
+          </button>
+        </div>
 
-<button onclick="generatePlan()">Generate Plan</button>
+        <div id="resultCard" class="result-card" style="display: none;">
+          <h3>Your Study Plan</h3>
+          <div id="planOutput" class="plan-output"></div>
+          <button id="reminderBtn" class="btn btn-secondary">
+            Send Reminder 🔔
+          </button>
+          <div id="reminderMessage" class="success-message" style="display: none;">
+            ✅ Reminder sent successfully!
+          </div>
+        </div>
 
-<h3>Study Plan:</h3>
-<pre id="output"></pre>
-
-<button onclick="sendReminder()">Send Reminder</button>
-
-<script src="./script.js"></script>
-
-</body>
+        <footer class="footer">
+          <p>SDG 4 - Quality Education Project</p>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
 </html>
